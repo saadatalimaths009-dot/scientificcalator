@@ -1,0 +1,504 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scientific Calculator</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: #0e1420;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.calculator {
+    width: 100%;
+    max-width: 480px;
+    background: #192333;
+    padding: 22px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px #0008;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header h2 {
+    font-size: 19px;
+    color: #35b6e8;
+}
+
+.mode {
+    background: #087fa9;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.display {
+    width: 100%;
+    min-height: 90px;
+    background: #0c1420;
+    border: 1px solid #29394c;
+    border-radius: 12px;
+    color: #fff;
+    padding: 18px;
+    font-size: 27px;
+    text-align: right;
+    margin-bottom: 18px;
+    overflow-x: auto;
+}
+
+.expression {
+    color: #8ca0b8;
+    font-size: 13px;
+    min-height: 20px;
+    text-align: right;
+    margin-bottom: 5px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+}
+
+button {
+    border: none;
+    padding: 17px 5px;
+    font-size: 16px;
+    border-radius: 9px;
+    color: white;
+    background: #29394c;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+button:hover {
+    filter: brightness(1.25);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.scientific {
+    background: #23445c;
+    color: #64d0f5;
+}
+
+.operator {
+    background: #087fa9;
+}
+
+.clear {
+    background: #b93648;
+}
+
+.equal {
+    background: #079b78;
+    grid-column: span 2;
+}
+
+.graph-section {
+    margin-top: 20px;
+    display: none;
+}
+
+.graph-section h3 {
+    margin-bottom: 12px;
+    color: #35b6e8;
+}
+
+.graph-section input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #456078;
+    background: #0c1420;
+    color: white;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.graph-section button {
+    width: 100%;
+    background: #079b78;
+    margin-bottom: 12px;
+}
+
+canvas {
+    background: #fff;
+    border-radius: 10px;
+    max-width: 100%;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.tabs button {
+    flex: 1;
+}
+
+@media(max-width: 400px) {
+    .calculator {
+        padding: 13px;
+    }
+
+    button {
+        padding: 15px 3px;
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <div class="header">
+        <h2>SCIENTIFIC CALCULATOR</h2>
+        <button class="mode" onclick="toggleMode()" id="mode">
+            DEG
+        </button>
+    </div>
+
+    <div class="tabs">
+        <button onclick="showCalculator()">CALCULATOR</button>
+        <button onclick="showGraph()">GRAPH</button>
+    </div>
+
+    <div id="calculatorSection">
+
+        <div class="display">
+            <div class="expression" id="history"></div>
+            <div id="screen">0</div>
+        </div>
+
+        <div class="buttons">
+
+            <button class="clear" onclick="clearScreen()">AC</button>
+            <button onclick="backspace()">DEL</button>
+            <button class="scientific" onclick="append('(')">(</button>
+            <button class="scientific" onclick="append(')')">)</button>
+            <button class="operator" onclick="append('/')">÷</button>
+
+            <button class="scientific" onclick="append('sin(')">sin</button>
+            <button class="scientific" onclick="append('cos(')">cos</button>
+            <button class="scientific" onclick="append('tan(')">tan</button>
+            <button class="scientific" onclick="append('sqrt(')">√</button>
+            <button class="operator" onclick="append('*')">×</button>
+
+            <button class="scientific" onclick="append('asin(')">sin⁻¹</button>
+            <button class="scientific" onclick="append('acos(')">cos⁻¹</button>
+            <button class="scientific" onclick="append('atan(')">tan⁻¹</button>
+            <button class="scientific" onclick="append('^2')">x²</button>
+            <button class="operator" onclick="append('-')">−</button>
+
+            <button class="scientific" onclick="append('log(')">log</button>
+            <button class="scientific" onclick="append('ln(')">ln</button>
+            <button class="scientific" onclick="append('exp(')">eˣ</button>
+            <button class="scientific" onclick="append('^')">xʸ</button>
+            <button class="operator" onclick="append('+')">+</button>
+
+            <button onclick="append('7')">7</button>
+            <button onclick="append('8')">8</button>
+            <button onclick="append('9')">9</button>
+            <button class="scientific" onclick="append('pi')">π</button>
+            <button class="scientific" onclick="append('e')">e</button>
+
+            <button onclick="append('4')">4</button>
+            <button onclick="append('5')">5</button>
+            <button onclick="append('6')">6</button>
+            <button class="scientific" onclick="append('%')">%</button>
+            <button class="scientific" onclick="append('!')">n!</button>
+
+            <button onclick="append('1')">1</button>
+            <button onclick="append('2')">2</button>
+            <button onclick="append('3')">3</button>
+            <button class="scientific" onclick="append('cbrt(')">∛</button>
+            <button class="scientific" onclick="append('abs(')">|x|</button>
+
+            <button onclick="append('0')">0</button>
+            <button onclick="append('.')">.</button>
+            <button onclick="append('ans')">Ans</button>
+            <button class="equal" onclick="calculate()">=</button>
+
+        </div>
+    </div>
+
+    <div class="graph-section" id="graphSection">
+        <h3>Function Graph Plotter</h3>
+
+        <input id="functionInput" placeholder="Example: sin(x)" value="sin(x)">
+
+        <button onclick="plotGraph()">PLOT GRAPH</button>
+
+        <canvas id="graphCanvas"></canvas>
+    </div>
+
+</div>
+
+<script>
+let expression = "";
+let answer = 0;
+let isDegree = true;
+
+const screen = document.getElementById("screen");
+const history = document.getElementById("history");
+
+function updateScreen() {
+    screen.textContent = expression || "0";
+}
+
+function append(value) {
+    if (expression === "Error") expression = "";
+    expression += value;
+    updateScreen();
+}
+
+function clearScreen() {
+    expression = "";
+    history.textContent = "";
+    updateScreen();
+}
+
+function backspace() {
+    expression = expression.slice(0, -1);
+    updateScreen();
+}
+
+function toggleMode() {
+    isDegree = !isDegree;
+    document.getElementById("mode").textContent =
+        isDegree ? "DEG" : "RAD";
+}
+
+function factorial(n) {
+    if (!Number.isInteger(n) || n < 0 || n > 170)
+        throw new Error("Invalid factorial");
+
+    let result = 1;
+    for (let i = 2; i <= n; i++) result *= i;
+    return result;
+}
+
+// Convert expression into safe JavaScript math
+function prepareExpression(input) {
+    let s = input;
+
+    s = s.replace(/pi/g, "Math.PI");
+    s = s.replace(/\be\b/g, "Math.E");
+    s = s.replace(/\bans\b/g, `(${answer})`);
+
+    // Convert trigonometric functions
+    const trig = ["sin", "cos", "tan"];
+
+    trig.forEach(fn => {
+        const re = new RegExp("\\b" + fn + "\\(", "g");
+        s = s.replace(re,
+            isDegree
+            ? `Math.${fn}((Math.PI/180)*(`
+            : `Math.${fn}(`
+        );
+
+        if (isDegree) {
+            // Close the extra parenthesis before the function's closing )
+            // Handled below by the expression parser limitation.
+        }
+    });
+
+    if (isDegree) {
+        s = s.replace(/Math\.sin\(\(/g, "Math.sin((Math.PI/180)*(");
+        s = s.replace(/Math\.cos\(\(/g, "Math.cos((Math.PI/180)*(");
+        s = s.replace(/Math\.tan\(\(/g, "Math.tan((Math.PI/180)*(");
+    }
+
+    s = s.replace(/\basin\(/g, "Math.asin(");
+    s = s.replace(/\bacos\(/g, "Math.acos(");
+    s = s.replace(/\batan\(/g, "Math.atan(");
+
+    s = s.replace(/\bsqrt\(/g, "Math.sqrt(");
+    s = s.replace(/\bcbrt\(/g, "Math.cbrt(");
+    s = s.replace(/\blog\(/g, "Math.log10(");
+    s = s.replace(/\bln\(/g, "Math.log(");
+    s = s.replace(/\bexp\(/g, "Math.exp(");
+    s = s.replace(/\babs\(/g, "Math.abs(");
+
+    s = s.replace(/\^/g, "**");
+
+    // Factorial postfix
+    s = s.replace(/(\d+(?:\.\d+)?)!/g,
+        "factorial($1)");
+
+    // Percentage
+    s = s.replace(/(\d+(?:\.\d+)?)%/g, "($1/100)");
+
+    // Implicit multiplication
+    s = s.replace(/(\d)(Math\.PI|Math\.E|Math\.)/g, "$1*$2");
+    s = s.replace(/(\d)\(/g, "$1*(");
+    s = s.replace(/\)(\d|Math\.PI|Math\.E)/g, ")*$1");
+
+    return s;
+}
+
+function calculate() {
+    try {
+        if (!expression) return;
+
+        let prepared = prepareExpression(expression);
+
+        if (!/^[0-9+\-*/().,\s%!*A-Za-z_]+$/.test(prepared))
+            throw new Error("Invalid expression");
+
+        if (!/^(?:[\d\s+\-*/().,%!*A-Za-z_]+)$/.test(prepared))
+            throw new Error("Invalid expression");
+
+        // Restrict identifiers and allow only generated Math functions
+        const allowed = /^(?:(?:Math\.(?:PI|E|sin|cos|tan|asin|acos|atan|sqrt|cbrt|log10|log|exp|abs))|factorial|[\d+\-*/().,%!*_\s])*$/;
+        if (!allowed.test(prepared))
+            throw new Error("Invalid expression");
+
+        const result = Function(
+            "Math", "factorial",
+            '"use strict"; return (' + prepared + ')'
+        )(Math, factorial);
+
+        if (!Number.isFinite(result))
+            throw new Error("Math error");
+
+        history.textContent = expression + " =";
+        answer = result;
+        expression = Number(result.toPrecision(12)).toString();
+        updateScreen();
+
+    } catch (error) {
+        screen.textContent = "Error";
+        expression = "Error";
+    }
+}
+
+// Calculator / Graph navigation
+function showCalculator() {
+    document.getElementById("calculatorSection").style.display = "block";
+    document.getElementById("graphSection").style.display = "none";
+}
+
+function showGraph() {
+    document.getElementById("calculatorSection").style.display = "none";
+    document.getElementById("graphSection").style.display = "block";
+}
+
+// Graph plotter
+let graphChart = null;
+
+function plotGraph() {
+    const fn = document.getElementById("functionInput").value;
+
+    try {
+        const xs = [];
+        const ys = [];
+
+        for (let x = -10; x <= 10; x += 0.1) {
+            xs.push(Number(x.toFixed(2)));
+
+            let code = prepareExpression(fn);
+            code = code.replace(/\bx\b/g, `(${x})`);
+
+            if (!/^(?:(?:Math\.(?:PI|E|sin|cos|tan|asin|acos|atan|sqrt|cbrt|log10|log|exp|abs))|factorial|[\d+\-*/().,%!*_\s])*$/ .test(code))
+                throw new Error("Invalid function");
+
+            let y = Function(
+                "Math", "factorial",
+                '"use strict"; return (' + code + ')'
+            )(Math, factorial);
+
+            ys.push(Number.isFinite(y) ? y : null);
+        }
+
+        if (graphChart) graphChart.destroy();
+
+        graphChart = new Chart(
+            document.getElementById("graphCanvas"),
+            {
+                type: "line",
+                data: {
+                    labels: xs,
+                    datasets: [{
+                        label: "f(x) = " + fn,
+                        data: ys,
+                        borderColor: "#087fa9",
+                        borderWidth: 2,
+                        pointRadius: 0,
+                        tension: 0.1,
+                        spanGaps: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    animation: false,
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: "X"
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: "Y"
+                            }
+                        }
+                    }
+                }
+            }
+        );
+
+    } catch (error) {
+        alert("Invalid mathematical function!");
+    }
+}
+
+// Keyboard support
+document.addEventListener("keydown", function(event) {
+    if (event.key >= "0" && event.key <= "9" ||
+        ["+", "-", "*", "/", ".", "(", ")", "%", "^"].includes(event.key)) {
+        append(event.key);
+    }
+
+    if (event.key === "Enter") calculate();
+    if (event.key === "Backspace") backspace();
+    if (event.key === "Escape") clearScreen();
+});
+
+updateScreen();
+</script>
+
+</body>
+</html>
