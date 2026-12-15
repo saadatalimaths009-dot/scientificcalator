@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editable Detail Marks Certificate - GPS Sandhoo Sangar</title>
+  <style>
+    @font-face {
+      font-family: "Jameel Noori Nastaleeq";
+      src: local("Jameel Noori Nastaleeq"),
+           local("Jameel Noori Nastaleeq Kasheeda"),
+           local("Alvi Nastaleeq");
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, serif;
+      background-color: #eef2ef;
+      color: #1a1a1a;
+      padding: 20px;
+    }
+
+    /* Top Control Toolbar (Hidden when printing) */
+    .toolbar {
+      max-width: 820px;
+      margin: 0 auto 16px auto;
+      background: #1b5e20;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .toolbar-note {
+      font-size: 0.92rem;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-clear {
+      background: #fff3e0;
+      color: #e65100;
+    }
+
+    .btn-clear:hover {
+      background: #ffe0b2;
+    }
+
+    .btn-print {
+      background: #ffffff;
+      color: #1b5e20;
+    }
+
+    .btn-print:hover {
+      background: #e8f5e9;
+    }
+
+    /* Urdu Font Styling */
+    .urdu-text {
+      font-family: "Jameel Noori Nastaleeq", "Times New Roman", serif;
+      direction: rtl;
+      line-height: 1.85;
+    }
+
+    /* Certificate Container */
+    .dmc-sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 3px solid #1b5e20;
+      outline: 3px solid #81c784;
+      outline-offset: -8px;
+      padding: 28px 32px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Editable Field Highlight on Hover/Focus */
+    [contenteditable="true"] {
+      border-radius: 3px;
+      padding: 1px 4px;
+      transition: background-color 0.15s, outline 0.15s;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: #f1f8e9;
+      outline: 1px dashed #66bb6a;
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: #fffde7;
+      outline: 2px solid #2e7d32;
+    }
+
+    .header {
+      text-align: center;
+      border-bottom: 2px solid #1b5e20;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .arabic-top {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #1b5e20;
+      margin-bottom: 4px;
+    }
+
+    .school-name {
+      font-size: 1.45rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #111;
+    }
+
+    .urdu-school {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1b5e20;
+      margin: 2px 0 4px;
+    }
+
+    .meta-sub {
+      font-size: 0.95rem;
+      color: #444;
+      margin-top: 4px;
+    }
+
+    .dmc-title {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 20px;
+      background-color: #e8f5e9;
+      border: 1px solid #2e7d32;
+      border-radius: 4px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #1b5e20;
+      text-transform: uppercase;
+    }
+
+    .student-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 24px;
+      margin-bottom: 14px;
+      font-size: 1rem;
+    }
+
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dotted #bbb;
+      padding-bottom: 4px;
+    }
+
+    .info-label {
+      font-weight: 700;
+      color: #333;
+    }
+
+    .info-value {
+      min-width: 120px;
+      text-align: right;
+    }
+
+    .statement {
+      font-size: 0.98rem;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      color: #222;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+
+    th,
+    td {
+      border: 1px solid #444;
+      padding: 7px 8px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #e8f5e9;
+      color: #1b5e20;
+      font-weight: 700;
+    }
+
+    td.subject-col {
+      text-align: left;
+      font-weight: 600;
+      padding-left: 10px;
+    }
+
+    td.auto-calc {
+      background-color: #fafafa;
+      font-weight: 600;
+    }
+
+    tr.total-row td {
+      font-weight: 700;
+      background-color: #f9fbe7;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      background: #f5f5f5;
+      border: 1px solid #ccc;
+      padding: 10px 14px;
+      margin-bottom: 36px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .status-passed {
+      color: #1b5e20;
+    }
+
+    .status-failed {
+      color: #c62828;
+    }
+
+    .signatures {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 28px;
+      padding-top: 8px;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .sig-box {
+      width: 220px;
+      text-align: center;
+      border-top: 1px solid #333;
+      padding-top: 6px;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+      .toolbar {
+        display: none;
+      }
+      .dmc-sheet {
+        box-shadow: none;
+        max-width: 100%;
+      }
+      [contenteditable="true"]:hover,
+      [contenteditable="true"]:focus {
+        background-color: transparent;
+        outline: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Editing & Print Controls -->
+  <div class="toolbar">
+    <div class="toolbar-note">
+      <strong>Tip:</strong> Click any name, roll no, subject, or mark below to edit. Totals &amp; % update automatically.
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn-clear" onclick="clearStudentMarks()">New Blank Student</button>
+      <button type="button" class="btn-print" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <!-- DMC Certificate -->
+  <div class="dmc-sheet">
+    <div class="header">
+      <div class="arabic-top urdu-text" contenteditable="true">رب زدنی علما</div>
+      <div class="school-name" contenteditable="true">Gov't Primary School Sandhoo Sangar (KPESED)</div>
+      <div class="urdu-school urdu-text" contenteditable="true">گورنمنٹ پرائمری سکول سندھوسنگر، بالاکوٹ</div>
+      <div class="meta-sub" contenteditable="true">Circle Balakot &nbsp;|&nbsp; EMIS Code# 29181</div>
+      <div class="dmc-title" contenteditable="true">Detail Marks Certificate</div>
+    </div>
+
+    <div class="student-info">
+      <div class="info-item">
+        <span class="info-label">Name:</span>
+        <span class="info-value" id="studentName" contenteditable="true">Samama Iftikhar</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Roll No:</span>
+        <span class="info-value" id="rollNo" contenteditable="true">1</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Father Name:</span>
+        <span class="info-value" id="fatherName" contenteditable="true">Iftikhar Ahmad</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Session:</span>
+        <span class="info-value" contenteditable="true">2025-26</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Class:</span>
+        <span class="info-value" contenteditable="true">1st</span>
+      </div>
+    </div>
+
+    <p class="statement" contenteditable="true">
+      Has secured the marks shown against each subject in Primary School Certificate Examination held in the month of May as a regular student.
+    </p>
+
+    <table id="marksTable">
+      <thead>
+        <tr>
+          <th rowspan="2" style="width: 24%;">Subject</th>
+          <th colspan="2" contenteditable="true">Fall25 (1st Semester)</th>
+          <th colspan="2" contenteditable="true">SP26 (Final Semester)</th>
+          <th colspan="2" contenteditable="true">Grand Total</th>
+        </tr>
+        <tr>
+          <th>Obtained Marks</th>
+          <th>Total Marks</th>
+          <th>Obtained Marks</th>
+          <th>Total Marks</th>
+          <th>Obtained Marks</th>
+          <th>Total Marks</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="subject-row">
+          <td class="subject-col" contenteditable="true">Mathematics</td>
+          <td class="f-obt" contenteditable="true">44</td>
+          <td class="f-tot" contenteditable="true">45</td>
+          <td class="s-obt" contenteditable="true">51</td>
+          <td class="s-tot" contenteditable="true">55</td>
+          <td class="g-obt auto-calc">95</td>
+          <td class="g-tot auto-calc">100</td>
+        </tr>
+        <tr class="subject-row">
+          <td class="subject-col" contenteditable="true">Urdu</td>
+          <td class="f-obt" contenteditable="true">41</td>
+          <td class="f-tot" contenteditable="true">45</td>
+          <td class="s-obt" contenteditable="true">59</td>
+          <td class="s-tot" contenteditable="true">55</td>
+          <td class="g-obt auto-calc">100</td>
+          <td class="g-tot auto-calc">100</td>
+        </tr>
+        <tr class="subject-row">
+          <td class="subject-col" contenteditable="true">English</td>
+          <td class="f-obt" contenteditable="true">43</td>
+          <td class="f-tot" contenteditable="true">45</td>
+          <td class="s-obt" contenteditable="true">50</td>
+          <td class="s-tot" contenteditable="true">55</td>
+          <td class="g-obt auto-calc">93</td>
+          <td class="g-tot auto-calc">100</td>
+        </tr>
+        <tr class="subject-row">
+          <td class="subject-col" contenteditable="true">General Knowledge</td>
+          <td class="f-obt" contenteditable="true">42</td>
+          <td class="f-tot" contenteditable="true">45</td>
+          <td class="s-obt" contenteditable="true">40</td>
+          <td class="s-tot" contenteditable="true">55</td>
+          <td class="g-obt auto-calc">82</td>
+          <td class="g-tot auto-calc">100</td>
+        </tr>
+        <tr class="subject-row">
+          <td class="subject-col" contenteditable="true">Islamiyat</td>
+          <td class="f-obt" contenteditable="true">31</td>
+          <td class="f-tot" contenteditable="true">35</td>
+          <td class="s-obt" contenteditable="true">42</td>
+          <td class="s-tot" contenteditable="true">45</td>
+          <td class="g-obt auto-calc">73</td>
+          <td class="g-tot auto-calc">80</td>
+        </tr>
+        <tr class="subject-row">
+          <td class="subject-col" contenteditable="true">Hindko</td>
+          <td class="f-obt" contenteditable="true">42</td>
+          <td class="f-tot" contenteditable="true">45</td>
+          <td class="s-obt" contenteditable="true">34</td>
+          <td class="s-tot" contenteditable="true">55</td>
+          <td class="g-obt auto-calc">76</td>
+          <td class="g-tot auto-calc">100</td>
+        </tr>
+        <tr class="subject-row" data-exclude-pct="true">
+          <td class="subject-col" contenteditable="true">Nazra</td>
+          <td class="f-obt" contenteditable="true">6</td>
+          <td class="f-tot" contenteditable="true">10</td>
+          <td class="s-obt" contenteditable="true">6</td>
+          <td class="s-tot" contenteditable="true">10</td>
+          <td class="g-obt auto-calc">12</td>
+          <td class="g-tot auto-calc">20</td>
+        </tr>
+        <tr class="total-row">
+          <td class="subject-col">Total Marks</td>
+          <td id="totFObt">249</td>
+          <td id="totFTot">270</td>
+          <td id="totSObt">282</td>
+          <td id="totSTot">380</td>
+          <td id="totGObt">531</td>
+          <td id="totGTot">650</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="summary-row">
+      <div>Percentage: <span id="percentageDisplay" contenteditable="true">89%</span></div>
+      <div>Status: <span id="statusDisplay" class="status-passed" contenteditable="true">Passed</span></div>
+    </div>
+
+    <div class="signatures">
+      <div class="sig-box" contenteditable="true">Class Teacher Sign</div>
+      <div class="sig-box" contenteditable="true">Head Teacher Sign</div>
+    </div>
+  </div>
+
+  <script>
+    function recalculateDMC() {
+      const rows = document.querySelectorAll("#marksTable tbody tr.subject-row");
+      let sumFObt = 0, sumFTot = 0;
+      let sumSObt = 0, sumSTot = 0;
+      let sumGObt = 0, sumGTot = 0;
+      let pctBaseTotal = 0;
+
+      rows.forEach((row) => {
+        const fObt = parseFloat(row.querySelector(".f-obt").innerText) || 0;
+        const fTot = parseFloat(row.querySelector(".f-tot").innerText) || 0;
+        const sObt = parseFloat(row.querySelector(".s-obt").innerText) || 0;
+        const sTot = parseFloat(row.querySelector(".s-tot").innerText) || 0;
+
+        const gObt = fObt + sObt;
+        const gTot = fTot + sTot;
+
+        row.querySelector(".g-obt").innerText = gObt;
+        row.querySelector(".g-tot").innerText = gTot;
+
+        sumFObt += fObt;
+        sumFTot += fTot;
+        sumSObt += sObt;
+        sumSTot += sTot;
+        sumGObt += gObt;
+        sumGTot += gTot;
+
+        // Matches your PDF calculation where Percentage = round((Grand Obtained / 600) * 100)
+        if (row.getAttribute("data-exclude-pct") !== "true") {
+          pctBaseTotal += gTot;
+        }
+      });
+
+      document.getElementById("totFObt").innerText = sumFObt;
+      document.getElementById("totFTot").innerText = sumFTot;
+      document.getElementById("totSObt").innerText = sumSObt;
+      document.getElementById("totSTot").innerText = sumSTot;
+      document.getElementById("totGObt").innerText = sumGObt;
+      document.getElementById("totGTot").innerText = sumGTot;
+
+      const denominator = pctBaseTotal > 0 ? pctBaseTotal : sumGTot;
+      const pct = denominator > 0 ? Math.round((sumGObt / denominator) * 100) : 0;
+
+      const pctEl = document.getElementById("percentageDisplay");
+      const statusEl = document.getElementById("statusDisplay");
+
+      pctEl.innerText = pct + "%";
+
+      if (pct >= 29) {
+        statusEl.innerText = "Passed";
+        statusEl.className = "status-passed";
+      } else {
+        statusEl.innerText = "Failed";
+        statusEl.className = "status-failed";
+      }
+    }
+
+    // Listen for live edits in any marks cell
+    document.querySelectorAll(".f-obt, .f-tot, .s-obt, .s-tot").forEach((cell) => {
+      cell.addEventListener("input", recalculateDMC);
+    });
+
+    // Clear student details and obtained marks to enter a new student quickly
+    function clearStudentMarks() {
+      document.getElementById("studentName").innerText = "Enter Student Name";
+      document.getElementById("fatherName").innerText = "Enter Father Name";
+      const rollEl = document.getElementById("rollNo");
+      const currentRoll = parseInt(rollEl.innerText) || 0;
+      rollEl.innerText = currentRoll + 1;
+
+      document.querySelectorAll(".f-obt, .s-obt").forEach((cell) => {
+        cell.innerText = "0";
+      });
+
+      recalculateDMC();
+    }
+  </script>
+</body>
+</html>
